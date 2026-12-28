@@ -6,12 +6,13 @@
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=icecast
-PKG_VERSION:=2.4.4
-PKG_RELEASE:=5
+PKG_VERSION:=2.5.0
+PKG_RELEASE:=1
 
 PKG_SOURCE:=$(PKG_NAME)-$(PKG_VERSION).tar.gz
-PKG_SOURCE_URL:=https://downloads.xiph.org/releases/icecast/
-PKG_HASH:=49b5979f9f614140b6a38046154203ee28218d8fc549888596a683ad604e4d44
+PKG_SOURCE_URL:=https://downloads.xiph.org/releases/icecast/ \
+		https://deb.debian.org/debian/pool/main/i/icecast2/$(PKG_NAME)2_$(PKG_VERSION).orig.tar.gz?
+PKG_HASH:=d9aa07c7429aec19d950ff6fd425c371f77158cd34ff220fc191b2c186c67c7a
 
 PKG_MAINTAINER:=André Gaul <andre@gaul.io>, \
 		Ted Hess <thess@kitschensync.net>
@@ -46,7 +47,7 @@ endef
 
 CONFIGURE_ARGS+= \
 	--enable-yp \
-	--with-openssl="no" \
+	--without-openssl \
 	--with-curl="yes" \
 	--with-curl-config="$(STAGING_DIR)/usr/bin/curl-config" \
 	--with-ogg="$(STAGING_DIR)/usr" \
